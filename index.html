@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sneakers Therapy — Shoes Laundry &amp; Sneaker Care Services</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-dark: #0646B5;
+      --bg-dark-elevated: #0646B5;
+      --text-primary: #111111;
+      --text-secondary: #111111;
+      --text-muted: #111111;
+      --text-light: #FFFFFF;
+      --border-subtle: #0646B5;
+      --border-dark: #FFFFFF;
+      --accent: #0646B5;
+      --accent-warm: #0646B5;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container-max: 1220px;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.925rem;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT UTILITIES & TYPOGRAPHY
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-sm {
+      padding: 48px 0;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0646B5;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-family: var(--font-sans);
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 36px;
+      color: #111111;
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 5vw, 4.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #111111;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid #0646B5;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: #0646B5;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #FFFFFF;
+      color: #0646B5;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: #0646B5;
+    }
+
+    .btn-outline:hover {
+      background: #0646B5;
+      color: #FFFFFF;
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: #0646B5;
+      border-color: #FFFFFF;
+    }
+
+    .btn-light:hover {
+      background: #0646B5;
+      color: #FFFFFF;
+    }
+
+    /* Graceful fallback styling for local media */
+    .media-frame {
+      position: relative;
+      background-color: #FFFFFF;
+      border: 1px solid #0646B5;
+      overflow: hidden;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .service-card:hover .media-frame img {
+      transform: scale(1.04);
+    }
+
+    .media-fallback-badge {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #111111;
+      background: #FFFFFF;
+    }
+
+    .media-frame.is-missing img,
+    .media-frame.is-missing video {
+      opacity: 0;
+    }
+
+    .media-frame.is-missing .media-fallback-badge {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      border-bottom: 1px solid #0646B5;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #111111;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #111111;
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #0646B5;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #0646B5;
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .bag-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border: 1px solid #0646B5;
+      background: #0646B5;
+      color: #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .bag-btn:hover {
+      background: #FFFFFF;
+      color: #0646B5;
+    }
+
+    .bag-count {
+      background: #FFFFFF;
+      color: #0646B5;
+      font-size: 0.68rem;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      font-weight: 600;
+    }
+
+    .bag-btn:hover .bag-count {
+      background: #0646B5;
+      color: #FFFFFF;
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      padding: 4px 0;
+    }
+
+    .mobile-toggle span {
+      height: 1.5px;
+      width: 100%;
+      background: #111111;
+      transition: var(--transition);
+    }
+
+    /* ==========================================================================
+       4. HERO & EDITORIAL BANDS (MATCHING SCREENSHOT STRUCTURE)
+       ========================================================================== */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      min-height: 540px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #0646B5;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 48px 64px max(28px, calc((100vw - var(--container-max)) / 2 + 28px));
+    }
+
+    .hero-copy p {
+      margin-top: 22px;
+      max-width: 440px;
+      color: #111111;
+      font-size: 0.95rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .hero-media {
+      height: 100%;
+      min-height: 460px;
+      border-top: none;
+      border-right: none;
+      border-bottom: none;
+      border-left: 1px solid #0646B5;
+    }
+
+    /* Asymmetric Editorial Statement Band */
+    .statement-band {
+      padding: 64px 0 44px;
+      background: #FFFFFF;
+    }
+
+    .statement-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .statement-left h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #111111;
+    }
+
+    .statement-right {
+      text-align: right;
+    }
+
+    .statement-right p {
+      font-size: 0.9rem;
+      color: #111111;
+      max-width: 420px;
+      margin-left: auto;
+    }
+
+    /* 3-Column Showcase Strip */
+    .showcase-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .showcase-trio .media-frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    /* ==========================================================================
+       5. SERVICE CATALOGUE GRIDS & WHITE LABEL CARDS
+       ========================================================================== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2-centered {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #0646B5;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: #111111;
+    }
+
+    .service-card .media-frame {
+      aspect-ratio: 4 / 3;
+      border: none;
+      border-bottom: 1px solid #0646B5;
+    }
+
+    .service-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .service-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .service-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .service-price {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0646B5;
+      white-space: nowrap;
+    }
+
+    .service-desc {
+      font-size: 0.78rem;
+      color: #111111;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .service-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #0646B5;
+    }
+
+    .card-btn {
+      flex: 1;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border: 1px solid #0646B5;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .card-btn-add {
+      background: #0646B5;
+      color: #FFFFFF;
+      border-color: #0646B5;
+    }
+
+    .card-btn-add:hover {
+      background: #FFFFFF;
+      color: #0646B5;
+    }
+
+    .card-btn-info {
+      background: #FFFFFF;
+      color: #111111;
+    }
+
+    .card-btn-info:hover {
+      background: #0646B5;
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       6. SPLIT FEATURE CARDS (WHITE BOX + IMAGE SIDE BY SIDE)
+       ========================================================================== */
+    .split-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #FFFFFF;
+      border: 1px solid #0646B5;
+    }
+
+    .split-feature-text {
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #FFFFFF;
+      color: #111111;
+    }
+
+    .split-feature-text h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #111111;
+    }
+
+    .split-feature-text p {
+      font-size: 0.9rem;
+      color: #111111;
+      margin-bottom: 24px;
+    }
+
+    .split-feature-media {
+      min-height: 340px;
+      border: none;
+      border-left: 1px solid #0646B5;
+    }
+
+    /* Blue Header Variant of Split Feature (Lower Section in Reference) */
+    .split-feature-dark-cap {
+      background: #0646B5;
+      color: #FFFFFF;
+      padding: 26px 44px;
+    }
+
+    .split-feature-dark-cap .eyebrow {
+      color: #FFFFFF;
+    }
+
+    .split-feature-dark-cap h3 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .split-feature-stacked {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .split-feature-stacked .split-feature-text {
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       7. HORIZONTAL SPEC / FAQ / PROCESS ROWS
+       ========================================================================== */
+    .spec-rows {
+      border-top: 1px solid #0646B5;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 32px;
+      padding: 24px 0;
+      border-bottom: 1px solid #0646B5;
+      align-items: start;
+    }
+
+    .spec-row-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0646B5;
+    }
+
+    .spec-row-detail {
+      font-size: 0.88rem;
+      color: #111111;
+    }
+
+    /* ==========================================================================
+       8. FOUR VERTICAL MONOCHROME STORY PANELS (MATCHING REFERENCE)
+       ========================================================================== */
+    .vertical-panels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .v-panel {
+      position: relative;
+      height: 410px;
+      background: #0646B5;
+      border: 1px solid #0646B5;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .v-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      opacity: 0.65;
+      transition: transform 0.6s ease, opacity 0.4s ease;
+    }
+
+    .v-panel:hover img {
+      transform: scale(1.05);
+      opacity: 0.85;
+    }
+
+    .v-panel-overlay {
+      position: absolute;
+      inset: 0;
+      background: #0646B5;
+      opacity: 0.92;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      color: #FFFFFF;
+      transition: opacity 0.3s ease;
+    }
+
+    .v-panel:hover .v-panel-overlay {
+      opacity: 0.96;
+    }
+
+    .v-panel-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .v-panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .v-panel-sub {
+      font-size: 0.78rem;
+      color: #FFFFFF;
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       9. VIDEO SHOWCASE & CARE GUIDE STRIP
+       ========================================================================== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .video-card {
+      background: #FFFFFF;
+      border: 1px solid #0646B5;
+    }
+
+    .video-card .media-frame {
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      border: none;
+      border-bottom: 1px solid #0646B5;
+    }
+
+    .video-card-caption {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #111111;
+    }
+
+    /* ==========================================================================
+       10. SUB-PAGE FILTER BAR & FORMS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid #0646B5;
+      background: #FFFFFF;
+      color: #111111;
+      transition: var(--transition);
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: #0646B5;
+      color: #FFFFFF;
+      border-color: #0646B5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #111111;
+    }
+
+    .form-control {
+      padding: 12px 14px;
+      border: 1px solid #0646B5;
+      background: #FFFFFF;
+      color: #111111;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: #111111;
+    }
+
+    .form-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background: #FFFFFF;
+      border: 1px solid #0646B5;
+      color: #0646B5;
+      font-weight: 500;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      color: #111111;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       11. DRAWER & MODAL
+       ========================================================================== */
+    .drawer-backdrop,
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.55);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open,
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100vw);
+      height: 100vh;
+      background: #FFFFFF;
+      color: #111111;
+      z-index: 210;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #0646B5;
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid #0646B5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #111111;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .drawer-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #0646B5;
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid #0646B5;
+      background: #FFFFFF;
+    }
+
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      width: min(560px, calc(100vw - 32px));
+      background: #FFFFFF;
+      color: #111111;
+      border: 1px solid #0646B5;
+      z-index: 220;
+      padding: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .modal-backdrop.open .modal-box {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ==========================================================================
+       12. DARK FOOTER & MANDATORY CREDIT
+       ========================================================================== */
+    .site-footer {
+      margin-top: auto;
+      background: #0646B5;
+      color: #FFFFFF;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1.1fr;
+      gap: 40px;
+      padding: 64px 28px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: #FFFFFF;
+    }
+
+    .footer-brand img {
+      height: 32px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #FFFFFF;
+    }
+
+    .footer-links a:hover {
+      color: #111111;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #FFFFFF;
+      padding: 20px 28px;
+    }
+
+    .footer-bottom-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: #FFFFFF;
+    }
+
+    .developer-credit {
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+    }
+
+    .developer-credit:hover {
+      color: #111111;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .grid-4,
+      .vertical-panels {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        flex-direction: column;
+        padding: 24px 28px;
+        border-bottom: 1px solid #0646B5;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .hero-split,
+      .statement-grid,
+      .split-feature,
+      .spec-row,
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 48px 28px;
+      }
+
+      .hero-media {
+        border-left: none;
+        border-top: 1px solid #0646B5;
+      }
+
+      .split-feature-media {
+        border-left: none;
+        border-top: 1px solid #0646B5;
+      }
+
+      .statement-right {
+        text-align: left;
+      }
+
+      .statement-right p {
+        margin-left: 0;
+      }
+
+      .showcase-trio,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2-centered {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid-4,
+      .vertical-panels,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & HASH-ROUTED NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-route="home" aria-label="Home">
+        <img src="logo.png" alt="Sneakers Therapy Logo" onerror="this.style.display='none'" />
+        <span>SNEAKERS THERAPY</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link" data-route="home">Home</a></li>
+          <li><a href="#services" class="nav-link" data-route="services">Services</a></li>
+          <li><a href="#clothing" class="nav-link" data-route="clothing">Wednesdays</a></li>
+          <li><a href="#accessories" class="nav-link" data-route="accessories">Locations</a></li>
+          <li><a href="#process" class="nav-link" data-route="process">Hours &amp; FAQ</a></li>
+          <li><a href="#book" class="nav-link" data-route="book">Enquire</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open Care Estimate Bag">
+          <span>Estimate</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN VIEWPORT (RENDERED BY HASH ROUTER)
+       ======================================================================== -->
+  <main id="appViewport" role="main"></main>
+
+  <!-- ========================================================================
+       ESTIMATE / BOOKING BAG DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Service Estimate Bag">
+    <div class="drawer-header">
+      <h3 style="font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;">Selected Services</h3>
+      <button type="button" id="closeBagBtn" aria-label="Close Drawer" style="font-size:1.3rem;">&times;</button>
+    </div>
+    <div class="drawer-body" id="bagItemsContainer"></div>
+    <div class="drawer-footer">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-weight:600;">
+        <span>Estimated Total</span>
+        <span id="bagTotal">R0.00</span>
+      </div>
+      <a href="#book" class="btn btn-primary" style="width:100%;" id="proceedBookingBtn">Proceed to Enquiry</a>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       SERVICE DETAIL MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:16px;">
+        <div>
+          <span class="eyebrow" id="modalCategory">Category</span>
+          <h3 id="modalTitle" style="font-family:var(--font-serif);font-size:1.9rem;font-weight:400;"></h3>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="Close Details" style="font-size:1.5rem;line-height:1;">&times;</button>
+      </div>
+      <p id="modalDescription" style="color:#111111;font-size:0.92rem;margin-bottom:18px;"></p>
+      <div style="background:#FFFFFF;border:1px solid #0646B5;padding:14px 16px;margin-bottom:22px;font-size:0.84rem;color:#111111;">
+        <strong>Care &amp; Service Notes:</strong> <span id="modalMethod"></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span id="modalPrice" style="font-size:1.15rem;font-weight:600;color:#0646B5;"></span>
+        <button type="button" class="btn btn-primary" id="modalAddBtn">Add to Estimate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DARK FOOTER & MANDATORY CREDIT
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="logo.png" alt="Sneakers Therapy Logo" onerror="this.style.display='none'" />
+          <span>SNEAKERS THERAPY</span>
+        </div>
+        <p style="font-size:0.85rem;color:#FFFFFF;line-height:1.6;">
+          Shoes Laundry since 2022. Local sneaker cleaning, reviving, and colour restoration in Botshabelo-K with free Wednesday pick-up and delivery at Hoffman Square, Bloemfontein.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Normal Shoe Clean (R50)</a></li>
+          <li><a href="#services">Suede &amp; Leather Care (R80)</a></li>
+          <li><a href="#services">White &amp; Black Reviving (R80)</a></li>
+          <li><a href="#services">Shoe Colour Restoration (R150)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Locations &amp; Schedule</h4>
+        <ul class="footer-links">
+          <li><a href="#accessories">Botshabelo-K 761 (Next to Kwa-Action car wash)</a></li>
+          <li><a href="#clothing">Sneakers Therapy Wednesdays: Hoffman Square (09:00–13:00; turnaround Wed–Sat)</a></li>
+          <li><a href="#process">Hours &amp; FAQ</a></li>
+          <li><a href="#book">Enquire / Book</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact &amp; Social</h4>
+        <ul class="footer-links">
+          <li>Call / WhatsApp: <a href="tel:0718852839">071 885 2839</a></li>
+          <li>Secondary Line: <a href="tel:0734978068">073 497 8068</a></li>
+          <li>Instagram: @your_sneakers_therapy</li>
+          <li><a href="#book">Send an Enquiry &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>&copy; <span id="currentYear"></span> SNEAKERS THERAPY (Shoes Laundry — Since 2022). All rights reserved.</span>
+        <a href="https://palexdigital.pages.dev/" target="_blank" rel="noopener noreferrer" class="developer-credit">Developed By paléXdigital</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       APPLICATION DATA, ROUTER & INTERACTIVE LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. CATALOGUE DATA MAPPED TO PORTFOLIO SERVICES & PRICING (ZAR)
+         ---------------------------------------------------------------------- */
+      const SERVICES = [
+        // Core Sneaker & Shoe Cleaning & Restoration Services
+        {
+          id: 'normal-shoe-clean',
+          category: 'cleaning',
+          section: 'Sneaker & Shoe Services',
+          title: 'Normal Shoe Clean',
+          price: 50,
+          image: 'images04.jpg',
+          shortDesc: 'Light cleaning and a fresh look for everyday sneakers and shoes that need a routine refresh.',
+          method: 'Affordable routine clean for everyday wearers wanting clean, presentable kicks.'
+        },
+        {
+          id: 'suede-cleaning',
+          category: 'cleaning',
+          section: 'Sneaker & Shoe Services',
+          title: 'Suede Cleaning',
+          price: 80,
+          image: 'images05.jpg',
+          shortDesc: 'Gentle care tailored for delicate suede materials to lift dirt and marks while respecting the fabric.',
+          method: 'Material-specific gentle care designed for suede sneakers and shoes.'
+        },
+        {
+          id: 'leather-cleaning',
+          category: 'cleaning',
+          section: 'Sneaker & Shoe Services',
+          title: 'Leather Cleaning',
+          price: 80,
+          image: 'images06.jpg',
+          shortDesc: 'Deep cleaning and conditioning for leather footwear to remove build-up and keep leather nourished.',
+          method: 'Cleanses build-up and conditions leather to help maintain its finish.'
+        },
+        {
+          id: 'white-black-reviving',
+          category: 'restoration',
+          section: 'Reviving & Colour Restoration',
+          title: 'White & Black Shoe Reviving',
+          price: 80,
+          image: 'images07.jpg',
+          shortDesc: 'Designed to bring back the original colour on white and black shoes that have dulled with wear.',
+          method: 'Restores crisp contrast on faded or dulled white and black footwear.'
+        },
+
+        // Additional Restoration & Wednesday Bloemfontein Logistics Cards
+        {
+          id: 'shoe-colour-restoration',
+          category: 'restoration',
+          section: 'Reviving & Colour Restoration',
+          title: 'Shoe Colour Restoration',
+          price: 150,
+          image: 'images08.jpg',
+          shortDesc: 'Targeted restoration to bring faded or worn colours back to life and help extend the life of your sneakers.',
+          method: 'Specialised colour restoration for heavily worn or colour-faded sneakers.'
+        },
+        {
+          id: 'wednesday-bloemfontein-service',
+          category: 'logistics',
+          section: 'Sneakers Therapy Wednesdays',
+          title: 'Free Pick-Up & Delivery (Hoffman Square)',
+          price: 0,
+          image: 'images09.jpg',
+          shortDesc: 'Free pick-up and delivery at Hoffman Square in Bloemfontein every Wednesday between 09:00 and 13:00.',
+          method: 'Turnaround Wednesday to Saturday for Bloemfontein customers.'
+        },
+        {
+          id: 'botshabelo-dropoff',
+          category: 'logistics',
+          section: 'Local Drop-Off',
+          title: 'Botshabelo-K Drop-Off',
+          price: 0,
+          image: 'images10.jpg',
+          shortDesc: 'Walk-in and drop-off care at Botshabelo-K 761 (Next to Kwa-Action car wash).',
+          method: 'Local drop-off point for Botshabelo sneaker wearers and sneakerheads.'
+        },
+        {
+          id: 'suede-refresh-option',
+          category: 'cleaning',
+          section: 'Sneaker & Shoe Services',
+          title: 'Suede Care — Everyday Pairs',
+          price: 80,
+          image: 'images11.jpg',
+          shortDesc: 'Gentle care for suede materials to protect texture and finish.',
+          method: 'Non-harsh treatment suited to suede sneakers and shoes.'
+        },
+        {
+          id: 'leather-condition-option',
+          category: 'cleaning',
+          section: 'Sneaker & Shoe Services',
+          title: 'Leather Deep Clean & Condition',
+          price: 80,
+          image: 'images12.jpg',
+          shortDesc: 'Deep clean and conditioning for leather footwear.',
+          method: 'Removes dirt and build-up while keeping leather conditioned.'
+        },
+
+        // Secondary Grid Cards (Preserving Layout Structure with Portfolio Services)
+        {
+          id: 'clean-kicks-normal',
+          category: 'cleaning',
+          section: 'Shoes Laundry',
+          title: 'Normal Clean (From R50)',
+          price: 50,
+          image: 'images13.jpg',
+          shortDesc: 'Light cleaning and fresh look for everyday sneakers.',
+          method: 'Budget-friendly entry cleaning starting at R50.'
+        },
+        {
+          id: 'clean-kicks-suede',
+          category: 'cleaning',
+          section: 'Shoes Laundry',
+          title: 'Suede Care (R80)',
+          price: 80,
+          image: 'images14.jpg',
+          shortDesc: 'Gentle care for suede materials.',
+          method: 'Tailored care for suede textures.'
+        },
+        {
+          id: 'clean-kicks-leather',
+          category: 'cleaning',
+          section: 'Shoes Laundry',
+          title: 'Leather Care (R80)',
+          price: 80,
+          image: 'images15.jpg',
+          shortDesc: 'Deep clean and conditioned leather care.',
+          method: 'Cleans and conditions leather footwear.'
+        },
+        {
+          id: 'clean-kicks-revive',
+          category: 'restoration',
+          section: 'Shoes Laundry',
+          title: 'White & Black Revive (R80)',
+          price: 80,
+          image: 'images16.jpg',
+          shortDesc: 'Bring back the original colour on white and black shoes.',
+          method: 'Revives dulled white and black finishes.'
+        },
+        {
+          id: 'clean-kicks-colour',
+          category: 'restoration',
+          section: 'Shoes Laundry',
+          title: 'Colour Restoration (R150)',
+          price: 150,
+          image: 'images17.jpg',
+          shortDesc: 'Restore faded or worn colours and extend sneaker life.',
+          method: 'Full colour restoration for worn or faded pairs.'
+        },
+        {
+          id: 'bloem-wednesday-pickup',
+          category: 'logistics',
+          section: 'Sneakers Therapy Wednesdays',
+          title: 'Wednesday Pick-Up (09:00–13:00)',
+          price: 0,
+          image: 'images18.jpg',
+          shortDesc: 'Free pick-up at Hoffman Square, Bloemfontein on Wednesdays.',
+          method: 'Turnaround Wednesday to Saturday.'
+        },
+        {
+          id: 'bloem-wednesday-delivery',
+          category: 'logistics',
+          section: 'Sneakers Therapy Wednesdays',
+          title: 'Wednesday Delivery (Hoffman Square)',
+          price: 0,
+          image: 'images19.jpg',
+          shortDesc: 'Free delivery at Hoffman Square, Bloemfontein on Wednesdays (09:00–13:00).',
+          method: 'Part of Sneakers Therapy Wednesdays for Bloemfontein customers.'
+        },
+        {
+          id: 'botshabelo-k-service',
+          category: 'logistics',
+          section: 'Botshabelo-K',
+          title: 'Botshabelo-K 761 Service',
+          price: 50,
+          image: 'images20.jpg',
+          shortDesc: 'Local care at Botshabelo-K 761 (Next to Kwa-Action car wash).',
+          method: 'Services priced from R50 up to R150.'
+        },
+
+        // Fourth Grid (Preserving 4-Card Row Structure)
+        {
+          id: 'ref-normal-50',
+          category: 'cleaning',
+          section: 'Price List',
+          title: 'Normal Shoe Clean',
+          price: 50,
+          image: 'images21.jpg',
+          shortDesc: 'Light cleaning and fresh look.',
+          method: 'R50 — Everyday sneakers and shoes.'
+        },
+        {
+          id: 'ref-suede-80',
+          category: 'cleaning',
+          section: 'Price List',
+          title: 'Suede Cleaning',
+          price: 80,
+          image: 'images22.jpg',
+          shortDesc: 'Gentle care for suede materials.',
+          method: 'R80 — Suede footwear care.'
+        },
+        {
+          id: 'ref-leather-80',
+          category: 'cleaning',
+          section: 'Price List',
+          title: 'Leather Cleaning',
+          price: 80,
+          image: 'images23.jpg',
+          shortDesc: 'Deep clean and conditioned.',
+          method: 'R80 — Leather footwear care.'
+        },
+        {
+          id: 'ref-colour-150',
+          category: 'restoration',
+          section: 'Price List',
+          title: 'Shoe Colour Restoration',
+          price: 150,
+          image: 'images24.jpg',
+          shortDesc: 'Restore faded or worn colours.',
+          method: 'R150 — Colour restoration service.'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. STATE & LOCALSTORAGE BAG PERSISTENCE
+         ---------------------------------------------------------------------- */
+      let bag = [];
+      try {
+        bag = JSON.parse(localStorage.getItem('atelier_care_bag') || '[]');
+      } catch (e) {
+        bag = [];
+      }
+
+      function saveBag() {
+        try {
+          localStorage.setItem('atelier_care_bag', JSON.stringify(bag));
+        } catch (e) { /* ignore storage restrictions */ }
+        updateBagUI();
+      }
+
+      function addToBag(serviceId) {
+        const item = SERVICES.find(s => s.id === serviceId);
+        if (!item) return;
+        const existing = bag.find(b => b.id === serviceId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.push({ id: item.id, title: item.title, price: item.price, qty: 1 });
+        }
+        saveBag();
+        openDrawer();
+      }
+
+      function removeFromBag(serviceId) {
+        bag = bag.filter(b => b.id !== serviceId);
+        saveBag();
+      }
+
+      function updateBagUI() {
+        const countEl = document.getElementById('bagCount');
+        const itemsEl = document.getElementById('bagItemsContainer');
+        const totalEl = document.getElementById('bagTotal');
+
+        const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        countEl.textContent = totalQty;
+        totalEl.textContent = `R${totalPrice.toFixed(2)}`;
+
+        if (bag.length === 0) {
+          itemsEl.innerHTML = `<p style="color:#111111;font-size:0.9rem;padding:24px 0;">Your care estimate is currently empty. Select any cleaning, reviving, or colour restoration service to build an estimate.</p>`;
+          return;
+        }
+
+        itemsEl.innerHTML = bag.map(item => `
+          <div class="drawer-item">
+            <div>
+              <div style="font-size:0.84rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">${item.title}</div>
+              <div style="font-size:0.8rem;color:#111111;">Qty: ${item.qty} &times; ${item.price === 0 ? 'Free' : `R${item.price.toFixed(2)}`}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <strong style="font-size:0.88rem;color:#0646B5;">${item.price === 0 ? 'Free' : `R${(item.price * item.qty).toFixed(2)}`}</strong>
+              <button type="button" data-remove="${item.id}" aria-label="Remove ${item.title}" style="color:#111111;font-size:1.1rem;">&times;</button>
+            </div>
+          </div>
+        `).join('');
+
+        itemsEl.querySelectorAll('[data-remove]').forEach(btn => {
+          btn.addEventListener('click', () => removeFromBag(btn.getAttribute('data-remove')));
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. REUSABLE HTML TEMPLATES
+         ---------------------------------------------------------------------- */
+      function mediaTag(src, alt, label) {
+        return `
+          <div class="media-frame">
+            <img src="${src}" alt="${alt}" loading="lazy" onerror="this.parentElement.classList.add('is-missing')" />
+            <div class="media-fallback-badge">${label || src}</div>
+          </div>
+        `;
+      }
+
+      function renderServiceCard(item) {
+        const priceLabel = item.price === 0 ? 'Free' : `R${item.price}`;
+        return `
+          <article class="service-card">
+            ${mediaTag(item.image, item.title, item.title)}
+            <div class="service-card-body">
+              <div>
+                <div class="service-card-meta">
+                  <h3 class="service-title">${item.title}</h3>
+                  <span class="service-price">${priceLabel}</span>
+                </div>
+                <p class="service-desc">${item.shortDesc}</p>
+              </div>
+              <div class="service-card-actions">
+                <button type="button" class="card-btn card-btn-info" data-detail="${item.id}">Details</button>
+                <button type="button" class="card-btn card-btn-add" data-add="${item.id}">+ Add</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. PAGE VIEWS (HOME + NAVIGATION PAGES)
+         ---------------------------------------------------------------------- */
+      function renderHomeView() {
+        const rowOne = SERVICES.slice(0, 4);
+        const rowTwoTop = SERVICES.slice(4, 7);
+        const rowTwoBottom = SERVICES.slice(7, 9);
+        const rowThree = SERVICES.slice(9, 17);
+        const rowFour = SERVICES.slice(17, 21);
+
+        return `
+          <!-- HERO SPLIT -->
+          <section class="hero-split">
+            <div class="hero-copy">
+              <span class="eyebrow">Sneakers Therapy · Shoes Laundry · Since 2022</span>
+              <h1 class="display-title">Clean Kicks.<br>Better Days.<br>Sneaker Care<br>From R50</h1>
+              <p>Sneakers Therapy is your local shoes laundry since 2022—offering affordable cleaning, reviving, and colour restoration in Botshabelo-K, plus free Wednesday pick-up and delivery in Bloemfontein.</p>
+              <div class="hero-actions">
+                <a href="#book" class="btn btn-primary">Book or Enquire Now</a>
+                <a href="#services" class="btn btn-outline">View Services &amp; Prices</a>
+              </div>
+            </div>
+            <div class="hero-media media-frame">
+              <img src="images01.jpg" alt="Sneakers Therapy Sneaker Care" onerror="this.parentElement.classList.add('is-missing')" />
+              <div class="media-fallback-badge">Hero Showcase (images01.jpg)</div>
+            </div>
+          </section>
+
+          <!-- EDITORIAL STATEMENT & 3-IMAGE SHOWCASE -->
+          <section class="statement-band">
+            <div class="container">
+              <div class="statement-grid">
+                <div class="statement-left">
+                  <span class="eyebrow">Shoes Laundry · Since 2022</span>
+                  <h2>Helping sneakerheads and everyday wearers keep their footwear clean and well-maintained.</h2>
+                </div>
+                <div class="statement-right">
+                  <p>Whether you need a routine clean, gentle care for suede or leather, white and black reviving, or full colour restoration, we help extend the life of your sneakers from R50.</p>
+                </div>
+              </div>
+
+              <div class="showcase-trio">
+                ${mediaTag('images01.jpg', 'Sneaker Cleaning Service', 'images01.jpg')}
+                ${mediaTag('images02.jpg', 'Suede & Leather Care', 'images02.jpg')}
+                ${mediaTag('images03.jpg', 'Shoe Reviving & Colour Restoration', 'images03.jpg')}
+              </div>
+            </div>
+          </section>
+
+          <!-- SNEAKER & SHOE SERVICES (4-COLUMN GRID) -->
+          <section class="section">
+            <div class="container">
+              <h2 class="section-heading">Sneaker &amp; Shoe Services</h2>
+              <div class="grid-4">
+                ${rowOne.map(renderServiceCard).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- REVIVING, COLOUR RESTORATION & PICK-UP / DROP-OFF (3 TOP + 2 CENTERED BOTTOM) -->
+          <section class="section" style="padding-top:16px;">
+            <div class="container">
+              <h2 class="section-heading">Restoration, Reviving &amp; Pick-Up</h2>
+              <div class="grid-3">
+                ${rowTwoTop.map(renderServiceCard).join('')}
+              </div>
+              <div class="grid-2-centered">
+                ${rowTwoBottom.map(renderServiceCard).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- SERVICES & WEDNESDAY SERVICE OVERVIEW (2 ROWS OF 4) -->
+          <section class="section" style="padding-top:16px;">
+            <div class="container">
+              <h2 class="section-heading">Care Tiers &amp; Wednesday Schedule</h2>
+              <div class="grid-4">
+                ${rowThree.map(renderServiceCard).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- PRICE LIST HIGHLIGHTS (4-COLUMN ROW) -->
+          <section class="section" style="padding-top:16px;">
+            <div class="container">
+              <h2 class="section-heading">Service Pricing</h2>
+              <div class="grid-4">
+                ${rowFour.map(renderServiceCard).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- WHITE SPLIT FEATURE CARD -->
+          <section class="section-sm">
+            <div class="container">
+              <div class="split-feature">
+                <div class="split-feature-text">
+                  <span class="eyebrow">Sneakers Therapy Wednesdays</span>
+                  <h3>Free Pick-Up &amp; Delivery in Bloemfontein</h3>
+                  <p>Sneakerheads in Bloemfontein can enjoy free pick-up and delivery at Hoffman Square every Wednesday between 09:00 and 13:00, with turnaround from Wednesday to Saturday.</p>
+                  <div>
+                    <a href="#book" class="btn btn-primary">Book Wednesday Pick-Up</a>
+                  </div>
+                </div>
+                <div class="split-feature-media media-frame">
+                  <img src="images25.jpg" alt="Sneakers Therapy Pick-Up and Drop-Off" onerror="this.parentElement.classList.add('is-missing')" />
+                  <div class="media-fallback-badge">Sneakers Therapy (images25.jpg)</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- HORIZONTAL SPEC / LOCATIONS & HOURS ROWS -->
+          <section class="section">
+            <div class="container">
+              <h2 class="section-heading">Locations, Contact &amp; Hours</h2>
+              <div class="spec-rows">
+                <div class="spec-row">
+                  <div class="spec-row-title">01 / Botshabelo-K Location</div>
+                  <div class="spec-row-detail">Botshabelo-K 761 (Next to Kwa-Action car wash). Local drop-off and walk-in service in Botshabelo.</div>
+                </div>
+                <div class="spec-row">
+                  <div class="spec-row-title">02 / Bloemfontein Wednesdays</div>
+                  <div class="spec-row-detail">Free pick-up and delivery at Hoffman Square every Wednesday between 09:00 and 13:00, with turnaround from Wednesday to Saturday.</div>
+                </div>
+                <div class="spec-row">
+                  <div class="spec-row-title">03 / Call, WhatsApp &amp; Instagram</div>
+                  <div class="spec-row-detail">Call or WhatsApp 071 885 2839 (secondary number: 073 497 8068) or message @your_sneakers_therapy on Instagram.</div>
+                </div>
+                <div class="spec-row">
+                  <div class="spec-row-title">04 / Trading Hours</div>
+                  <div class="spec-row-detail">Price-list / social schedule: Mon–Thu 9am–6pm; Fri 9am–6pm; Sat 9am–2pm; Sun Closed. Trading hours flyer: Mon–Fri 8am–5pm; Sat 8am–2pm; Sun Closed (schedule confirmation pending).</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4 VERTICAL MONOCHROME STORY PANELS -->
+          <section class="section-sm">
+            <div class="container">
+              <div class="vertical-panels">
+                <a href="#services" class="v-panel">
+                  <img src="images26.jpg" alt="Normal Shoe Clean R50" onerror="this.style.display='none'" />
+                  <div class="v-panel-overlay">
+                    <span class="v-panel-num">R50</span>
+                    <div class="v-panel-title">Normal Shoe Clean</div>
+                    <p class="v-panel-sub">Light cleaning and fresh look for everyday sneakers.</p>
+                  </div>
+                </a>
+                <a href="#services" class="v-panel">
+                  <img src="images27.jpg" alt="Suede & Leather Cleaning R80" onerror="this.style.display='none'" />
+                  <div class="v-panel-overlay">
+                    <span class="v-panel-num">R80</span>
+                    <div class="v-panel-title">Suede &amp; Leather</div>
+                    <p class="v-panel-sub">Gentle suede care and deep leather clean &amp; condition.</p>
+                  </div>
+                </a>
+                <a href="#services" class="v-panel">
+                  <img src="images28.jpg" alt="White & Black Shoe Reviving R80" onerror="this.style.display='none'" />
+                  <div class="v-panel-overlay">
+                    <span class="v-panel-num">R80</span>
+                    <div class="v-panel-title">White &amp; Black Revive</div>
+                    <p class="v-panel-sub">Bring back the original colour on dulled pairs.</p>
+                  </div>
+                </a>
+                <a href="#services" class="v-panel">
+                  <img src="images29.jpg" alt="Shoe Colour Restoration R150" onerror="this.style.display='none'" />
+                  <div class="v-panel-overlay">
+                    <span class="v-panel-num">R150</span>
+                    <div class="v-panel-title">Colour Restoration</div>
+                    <p class="v-panel-sub">Restore faded or worn colours and extend sneaker life.</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- DARK-CAPPED SPLIT FEATURE + 3-IMAGE GALLERY STRIP -->
+          <section class="section">
+            <div class="container">
+              <div class="split-feature">
+                <div class="split-feature-stacked">
+                  <div class="split-feature-dark-cap">
+                    <span class="eyebrow">Sneakers Therapy</span>
+                    <h3>Clean Shoes Happy Feet · Since 2022</h3>
+                  </div>
+                  <div class="split-feature-text">
+                    <p>Affordable sneaker cleaning starting from R50, material-specific suede and leather care, white/black reviving, and R150 colour restoration across Botshabelo-K and Bloemfontein.</p>
+                    <div>
+                      <a href="#book" class="btn btn-outline">Call or WhatsApp 071 885 2839</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="split-feature-media media-frame">
+                  <img src="images30.jpg" alt="Sneakers Therapy Care Showcase" onerror="this.parentElement.classList.add('is-missing')" />
+                  <div class="media-fallback-badge">Sneakers Therapy (images30.jpg)</div>
+                </div>
+              </div>
+
+              <div class="showcase-trio">
+                ${mediaTag('images31.jpg', 'Sneaker Care Result 1', 'images31.jpg')}
+                ${mediaTag('images32.jpg', 'Sneaker Care Result 2', 'images32.jpg')}
+                ${mediaTag('images33.jpg', 'Sneaker Care Result 3', 'images33.jpg')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCatalogueView(defaultFilter) {
+        const categories = [
+          { key: 'all', label: 'All' },
+          { key: 'cleaning', label: 'Cleaning' },
+          { key: 'restoration', label: 'Reviving & Colour' },
+          { key: 'logistics', label: 'Locations & Wednesdays' }
+        ];
+
+        const filtered = defaultFilter === 'all'
+          ? SERVICES
+          : SERVICES.filter(s => s.category === defaultFilter);
+
+        return `
+          <section class="section">
+            <div class="container">
+              <span class="eyebrow" style="text-align:center;">Sneakers Therapy · Since 2022</span>
+              <h1 class="display-title" style="text-align:center;margin-bottom:28px;">Services &amp; Pricing</h1>
+
+              <div class="filter-bar" id="catalogueFilters">
+                ${categories.map(c => `
+                  <button type="button" class="filter-pill ${c.key === defaultFilter ? 'active' : ''}" data-filter="${c.key}">
+                    ${c.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="grid-4" id="catalogueGrid">
+                ${filtered.map(renderServiceCard).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderProcessView() {
+        return `
+          <section class="section">
+            <div class="container">
+              <span class="eyebrow" style="text-align:center;">Sneakers Therapy</span>
+              <h1 class="display-title" style="text-align:center;margin-bottom:44px;">Hours, Media &amp; FAQ</h1>
+
+              <div class="video-grid">
+                <div class="video-card">
+                  <div class="media-frame">
+                    <video src="video.01.mp4" controls preload="metadata" poster="images01.jpg"></video>
+                  </div>
+                  <div class="video-card-caption">
+                    <div>
+                      <strong style="font-size:0.84rem;letter-spacing:0.08em;text-transform:uppercase;">Sneaker Cleaning &amp; Care</strong>
+                      <p style="font-size:0.8rem;color:#111111;">Cleaning, reviving, and colour restoration services.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="video-card">
+                  <div class="media-frame">
+                    <video src="video.02.mp4" controls preload="metadata" poster="images08.jpg"></video>
+                  </div>
+                  <div class="video-card-caption">
+                    <div>
+                      <strong style="font-size:0.84rem;letter-spacing:0.08em;text-transform:uppercase;">Botshabelo-K &amp; Bloemfontein Wednesdays</strong>
+                      <p style="font-size:0.8rem;color:#111111;">Free Wednesday pick-up and delivery at Hoffman Square (09:00–13:00).</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:56px;">
+                <h2 class="section-heading">Frequently Asked Questions</h2>
+                <div class="spec-rows">
+                  <div class="spec-row">
+                    <div class="spec-row-title">What are your service prices?</div>
+                    <div class="spec-row-detail">Normal Shoe Clean is R50; Suede Cleaning is R80; Leather Cleaning is R80; White &amp; Black Shoe Reviving is R80; and Shoe Colour Restoration is R150.</div>
+                  </div>
+                  <div class="spec-row">
+                    <div class="spec-row-title">How does Sneakers Therapy Wednesdays work in Bloemfontein?</div>
+                    <div class="spec-row-detail">Free pick-up and delivery takes place at Hoffman Square every Wednesday between 09:00 and 13:00, with turnaround from Wednesday to Saturday.</div>
+                  </div>
+                  <div class="spec-row">
+                    <div class="spec-row-title">Where are you located and how do I contact you?</div>
+                    <div class="spec-row-detail">Botshabelo-K 761 (Next to Kwa-Action car wash). Call or WhatsApp 071 885 2839 (secondary: 073 497 8068) or reach out on Instagram at @your_sneakers_therapy.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderBookingView() {
+        const summaryHtml = bag.length > 0
+          ? `<div style="background:#FFFFFF;padding:20px;border:1px solid #0646B5;margin-bottom:28px;">
+              <strong style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:10px;">Selected Services (${bag.reduce((a, b) => a + b.qty, 0)})</strong>
+              ${bag.map(i => `<div style="display:flex;justify-content:space-between;font-size:0.86rem;padding:4px 0;"><span>${i.title} &times; ${i.qty}</span><span>${i.price === 0 ? 'Free' : `R${(i.price * i.qty).toFixed(2)}`}</span></div>`).join('')}
+              <div style="border-top:1px solid #0646B5;margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-weight:600;">
+                <span>Estimated Total</span>
+                <span style="color:#0646B5;">R${bag.reduce((a, b) => a + b.price * b.qty, 0).toFixed(2)}</span>
+              </div>
+            </div>`
+          : '';
+
+        return `
+          <section class="section">
+            <div class="container" style="max-width:780px;">
+              <span class="eyebrow" style="text-align:center;">Call / WhatsApp: 071 885 2839 · @your_sneakers_therapy</span>
+              <h1 class="display-title" style="text-align:center;margin-bottom:16px;">Enquire &amp; Book Care</h1>
+              <p style="text-align:center;color:#111111;margin-bottom:36px;">Drop off at Botshabelo-K 761 (Next to Kwa-Action car wash) or book free Wednesday pick-up and delivery at Hoffman Square, Bloemfontein (09:00–13:00; turnaround Wednesday–Saturday). Submitting validates your enquiry locally in the browser; please also call or WhatsApp 071 885 2839 to confirm directly.</p>
+
+              ${summaryHtml}
+
+              <form id="bookingForm" novalidate style="background:#FFFFFF;padding:36px;border:1px solid #0646B5;">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="clientName">Full Name *</label>
+                    <input type="text" id="clientName" class="form-control" required placeholder="Your name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="clientEmail">Email Address *</label>
+                    <input type="email" id="clientEmail" class="form-control" required placeholder="name@example.com" />
+                  </div>
+                  <div class="form-group">
+                    <label for="clientPhone">Phone / WhatsApp Number *</label>
+                    <input type="tel" id="clientPhone" class="form-control" required placeholder="071 885 2839" />
+                  </div>
+                  <div class="form-group">
+                    <label for="serviceMethod">Location / Service Option *</label>
+                    <select id="serviceMethod" class="form-control" required>
+                      <option value="botshabelo-k">Botshabelo-K 761 (Next to Kwa-Action car wash)</option>
+                      <option value="bloemfontein-wednesdays">Sneakers Therapy Wednesdays — Hoffman Square, Bloemfontein (09:00–13:00)</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="itemNotes">Shoes / Service Needed &amp; Notes *</label>
+                    <textarea id="itemNotes" rows="4" class="form-control" required placeholder="Normal Shoe Clean (R50), Suede Cleaning (R80), Leather Cleaning (R80), White & Black Shoe Reviving (R80), or Shoe Colour Restoration (R150)..."></textarea>
+                  </div>
+                </div>
+                <div style="margin-top:24px;">
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Submit Enquiry</button>
+                </div>
+                <div id="bookingFeedback" class="form-feedback" role="status"></div>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         5. HASH ROUTING & EVENT BINDING
+         ---------------------------------------------------------------------- */
+      const viewport = document.getElementById('appViewport');
+
+      function navigate() {
+        const hash = (window.location.hash || '#home').replace('#', '').toLowerCase();
+
+        // Update active nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.toggle('active', link.getAttribute('data-route') === hash);
+        });
+
+        // Close mobile menu on route change
+        document.getElementById('navLinks').classList.remove('open');
+        document.getElementById('mobileToggle').setAttribute('aria-expanded', 'false');
+
+        if (hash === 'services') {
+          viewport.innerHTML = renderCatalogueView('cleaning');
+        } else if (hash === 'clothing') {
+          viewport.innerHTML = renderCatalogueView('logistics');
+        } else if (hash === 'accessories') {
+          viewport.innerHTML = renderCatalogueView('restoration');
+        } else if (hash === 'process') {
+          viewport.innerHTML = renderProcessView();
+        } else if (hash === 'book') {
+          viewport.innerHTML = renderBookingView();
+        } else {
+          viewport.innerHTML = renderHomeView();
+        }
+
+        bindDynamicEvents();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function bindDynamicEvents() {
+        // Add-to-estimate buttons
+        viewport.querySelectorAll('[data-add]').forEach(btn => {
+          btn.addEventListener('click', () => addToBag(btn.getAttribute('data-add')));
+        });
+
+        // Detail modal buttons
+        viewport.querySelectorAll('[data-detail]').forEach(btn => {
+          btn.addEventListener('click', () => openServiceModal(btn.getAttribute('data-detail')));
+        });
+
+        // Catalogue filter pills
+        const filterContainer = document.getElementById('catalogueFilters');
+        if (filterContainer) {
+          filterContainer.querySelectorAll('[data-filter]').forEach(pill => {
+            pill.addEventListener('click', () => {
+              const key = pill.getAttribute('data-filter');
+              filterContainer.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+              pill.classList.add('active');
+              const items = key === 'all' ? SERVICES : SERVICES.filter(s => s.category === key);
+              document.getElementById('catalogueGrid').innerHTML = items.map(renderServiceCard).join('');
+              bindDynamicEvents();
+            });
+          });
+        }
+
+        // Booking form validation
+        const form = document.getElementById('bookingForm');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const notes = document.getElementById('itemNotes').value.trim();
+            const feedback = document.getElementById('bookingFeedback');
+
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (!name || !emailValid || !phone || !notes) {
+              feedback.className = 'form-feedback error';
+              feedback.textContent = 'Please complete all required fields and provide a valid email address.';
+              return;
+            }
+
+            const refCode = 'ST-' + Math.floor(100000 + Math.random() * 900000);
+            feedback.className = 'form-feedback success';
+            feedback.innerHTML = `<strong>Enquiry Recorded (${refCode}):</strong> Thank you, ${name}. Your enquiry has been validated locally in your browser. Please also call or WhatsApp <strong>071 885 2839</strong> or message <strong>@your_sneakers_therapy</strong> to arrange your drop-off or Wednesday Bloemfontein pick-up.`;
+            form.reset();
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. DRAWER & MODAL CONTROLS
+         ---------------------------------------------------------------------- */
+      const bagDrawer = document.getElementById('bagDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+      function openDrawer() {
+        bagDrawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+      }
+
+      function closeDrawer() {
+        bagDrawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('openBagBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeBagBtn').addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      document.getElementById('proceedBookingBtn').addEventListener('click', closeDrawer);
+
+      const serviceModal = document.getElementById('serviceModal');
+      let activeModalServiceId = null;
+
+      function openServiceModal(id) {
+        const item = SERVICES.find(s => s.id === id);
+        if (!item) return;
+        activeModalServiceId = item.id;
+        document.getElementById('modalCategory').textContent = item.section;
+        document.getElementById('modalTitle').textContent = item.title;
+        document.getElementById('modalDescription').textContent = item.shortDesc;
+        document.getElementById('modalMethod').textContent = item.method;
+        document.getElementById('modalPrice').textContent = item.price === 0 ? 'Free' : `R${item.price.toFixed(2)}`;
+        serviceModal.classList.add('open');
+      }
+
+      function closeServiceModal() {
+        serviceModal.classList.remove('open');
+        activeModalServiceId = null;
+      }
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeServiceModal);
+      serviceModal.addEventListener('click', (e) => {
+        if (e.target === serviceModal) closeServiceModal();
+      });
+      document.getElementById('modalAddBtn').addEventListener('click', () => {
+        if (activeModalServiceId) {
+          addToBag(activeModalServiceId);
+          closeServiceModal();
+        }
+      });
+
+      // Mobile nav toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navLinks = document.getElementById('navLinks');
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Initialize
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      window.addEventListener('hashchange', navigate);
+      updateBagUI();
+      navigate();
+    })();
+  </script>
+</body>
+</html>
+```[cite: 3]
